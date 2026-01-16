@@ -24,8 +24,8 @@ function MeetingsPage() {
   )
 }
 
-// Dependency Injection: Create service instance
-const userService = new UserService('/api/users');
+// Dependency Injection: Create service instance with full backend URL
+const userService = new UserService('http://localhost:8080/api/users');
 
 function App() {
   return (

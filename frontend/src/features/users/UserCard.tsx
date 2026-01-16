@@ -13,7 +13,9 @@ export function UserCard({ user }: UserCardProps) {
         <h3>{user.name}</h3>
         <div className={styles['drink-tags']}>
           {user.likes.map(drink => (
-            <span key={drink} className={`${styles['drink-tag']} ${styles[drink]}`}>{drink}</span>
+            <span key={drink} className={`${styles['drink-tag']} ${styles[drink.toLowerCase()]}`}>
+              {drink}
+            </span>
           ))}
         </div>
       </div>

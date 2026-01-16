@@ -1,5 +1,6 @@
 package com.coffeescheduler.backend.application.service
 
+import com.coffeescheduler.backend.domain.model.DrinkType
 import com.coffeescheduler.backend.domain.model.User
 import com.coffeescheduler.backend.domain.port.output.UserRepository
 import io.mockk.every
@@ -26,8 +27,8 @@ class UserServiceImplTest {
     fun `getAllUsers should return all users from repository`() {
         // Given: repository returns a list of users
         val expectedUsers = listOf(
-            User(1L, "Alice", "alice.jpg", setOf("Espresso", "Latte")),
-            User(2L, "Bob", "bob.jpg", setOf("Cappuccino"))
+            User(1L, "Alice", "alice.jpg", setOf(DrinkType.COFFEE, DrinkType.TEA)),
+            User(2L, "Bob", "bob.jpg", setOf(DrinkType.COFFEE))
         )
         every { userRepository.findAll() } returns expectedUsers
 
@@ -55,7 +56,7 @@ class UserServiceImplTest {
     @Test
     fun `getUserById should return user when found`() {
         // Given: repository finds a user
-        val expectedUser = User(1L, "Alice", "alice.jpg", setOf("Espresso"))
+        val expectedUser = User(1L, "Alice", "alice.jpg", setOf(DrinkType.COFFEE))
         every { userRepository.findById(1L) } returns expectedUser
 
         // When: getting user by ID
@@ -83,8 +84,8 @@ class UserServiceImplTest {
     @Test
     fun `createUser should save and return user with generated ID`() {
         // Given: user to create and saved user with ID
-        val userToCreate = User(null, "Charlie", "charlie.jpg", setOf("Mocha"))
-        val savedUser = User(3L, "Charlie", "charlie.jpg", setOf("Mocha"))
+        val userToCreate = User(null, "Charlie", "charlie.jpg", setOf(DrinkType.JUICE))
+        val savedUser = User(3L, "Charlie", "charlie.jpg", setOf(DrinkType.JUICE))
         every { userRepository.save(userToCreate) } returns savedUser
 
         // When: creating a user

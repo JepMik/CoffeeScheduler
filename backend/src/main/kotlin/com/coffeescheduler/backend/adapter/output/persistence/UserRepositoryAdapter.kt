@@ -1,5 +1,6 @@
 package com.coffeescheduler.backend.adapter.output.persistence
 
+import com.coffeescheduler.backend.domain.model.DrinkType
 import com.coffeescheduler.backend.domain.model.User
 import com.coffeescheduler.backend.domain.port.output.UserRepository
 import org.springframework.stereotype.Component
@@ -26,18 +27,18 @@ class UserRepositoryAdapter(
         jpaRepository.deleteById(id)
     }
     
-    // Mappers
+    // Mappers - Convert between JPA entity (String) and Domain model (DrinkType enum)
     private fun UserEntity.toDomainModel() = User(
         id = this.id,
         name = this.name,
         img = this.img,
-        likes = this.likes
+        likes = this.likes.mapNotNull { DrinkType.fromString(it) }.toSet()
     )
     
     private fun User.toEntity() = UserEntity(
         id = this.id,
         name = this.name,
         img = this.img,
-        likes = this.likes
+        likes = this.likes.map { it.name }.toSet()
     )
 }

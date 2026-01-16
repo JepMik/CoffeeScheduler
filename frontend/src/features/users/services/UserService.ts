@@ -6,35 +6,56 @@ export interface IUserService {
   getUserById(id: number): Promise<User | undefined>;
 }
 
-// Service Implementation, could be replaced with real API calls
+// Service Implementation with real API calls
 export class UserService implements IUserService {
   private apiUrl: string;
 
-  constructor(apiUrl: string = '/api/users') {
+  constructor(apiUrl: string = 'http://localhost:8080/api/users') {
     this.apiUrl = apiUrl;
   }
 
-  // Promise-based method to fetch users
+  // Fetch all users from backend
   async getUsers(): Promise<User[]> {
-    // Mock implementation - replace with real API call
-    // Real API call would use: const response = await fetch(this.apiUrl);
-    return new Promise((resolve) => {
-      setTimeout(() => {
-        resolve([
-          { id: 1, name: 'John Doe', img: 'https://i.pravatar.cc/150?img=1', likes: ['coffee', 'juice'] },
-          { id: 2, name: 'Jane Smith', img: 'https://i.pravatar.cc/150?img=2', likes: ['tea', 'water'] },
-          { id: 3, name: 'Bob Johnson', img: 'https://i.pravatar.cc/150?img=3', likes: ['coffee', 'soda'] },
-        ]);
-      }, 500);
-    });
-
-    // Real API call would look like:
-    // const response = await fetch(this.apiUrl);
-    // return response.json();
+    try {
+      console.log('Fetching users from:', this.apiUrl);
+      
+      const response = await fetch(this.apiUrl, {
+        mode: 'cors',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+      
+      console.log('Response status:', response.status);
+      console.log('Response ok:', response.ok);
+      
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      
+      const data = await response.json();
+      console.log('Received data:', data);
+      return data;
+    } catch (error) {
+      console.error('Error fetching users:', error);
+      throw error;
+    }
   }
 
+  // Fetch a single user by ID
   async getUserById(id: number): Promise<User | undefined> {
-    const users = await this.getUsers();
-    return users.find(user => user.id === id);
+    try {
+      const response = await fetch(`${this.apiUrl}/${id}`);
+      if (response.status === 404) {
+        return undefined;
+      }
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      return await response.json();
+    } catch (error) {
+      console.error(`Error fetching user ${id}:`, error);
+      throw error;
+    }
   }
 }

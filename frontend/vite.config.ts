@@ -10,4 +10,9 @@ export default defineConfig({
       },
     }),
   ],
+  server: {
+    port: 5173,           // Specific port
+    strictPort: true,     // Exit if port is in use (set to false to try next available port)
+    host: true,           // Listen on all addresses
+  },
 })

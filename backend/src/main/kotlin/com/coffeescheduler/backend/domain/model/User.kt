@@ -6,11 +6,11 @@ package com.coffeescheduler.backend.domain.model
  * @property id Unique identifier (nullable for new users not yet persisted)
  * @property name User's display name
  * @property img Avatar URL
- * @property likes Set of drink types the user prefers (coffee, tea, etc.)
+ * @property likes Set of drink types the user prefers
  */
 data class User(
     val id: Long? = null,
     val name: String,
     val img: String,
-    val likes: Set<String> = emptySet()
+    val likes: Set<DrinkType> = emptySet()
 )

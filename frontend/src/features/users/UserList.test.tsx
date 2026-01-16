@@ -69,9 +69,9 @@ describe('UserList', () => {
 
   it('renders correct number of user cards', async () => {
     const customUsers: User[] = [
-      { id: 1, name: 'User 1', img: 'img1.jpg', likes: ['coffee'] },
-      { id: 2, name: 'User 2', img: 'img2.jpg', likes: ['tea'] },
-      { id: 3, name: 'User 3', img: 'img3.jpg', likes: ['water'] },
+      { id: 1, name: 'User 1', img: 'img1.jpg', likes: ['COFFEE'] },
+      { id: 2, name: 'User 2', img: 'img2.jpg', likes: ['TEA'] },
+      { id: 3, name: 'User 3', img: 'img3.jpg', likes: ['WATER'] },
     ];
     
     mockService.setMockUsers(customUsers);
