@@ -13,15 +13,6 @@ import kotlin.test.assertNull
 
 /**
  * Unit tests for UserServiceImpl
- * 
- * Testing Strategy:
- * - Tests are isolated from external dependencies (database, web layer)
- * - UserRepository is mocked using MockK
- * - Each test focuses on a single behavior/use case
- * - Tests verify both the return values and that correct repository methods are called
- * 
- * This follows the hexagonal architecture testing principle:
- * Test the application layer independently by mocking the output ports (repositories)
  */
 class UserServiceImplTest {
 

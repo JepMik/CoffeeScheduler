@@ -11,7 +11,7 @@ describe('UserList', () => {
   beforeEach(() => {
     mockService = new MockUserService();
   });
-
+  
   const renderWithProvider = () => {
     return render(
       <UserProvider userService={mockService}>
