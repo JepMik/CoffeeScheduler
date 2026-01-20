@@ -1,10 +1,2 @@
-package com.coffeescheduler.backend.domain.model
-
-import com.coffeescheduler.backend.domain.model.User
-
-interface UserService {
-    fun getAllUsers(): List<User>
-    fun getUserById(id: Long): User?
-    fun createUser(user: User): User
-    fun deleteUserById(id: Long)
-}
+// This file has been removed - UserService interface is correctly located at:
+// com.coffeescheduler.backend.application.port.input.UserService

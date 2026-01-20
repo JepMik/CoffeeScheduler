@@ -7,5 +7,5 @@ import org.springframework.boot.runApplication
 class CoffeeSchedulerBackendApplication
 
 fun main(args: Array<String>) {
-	runApplication<CoffeeSchedulerBackendApplication>(*args)
+    runApplication<CoffeeSchedulerBackendApplication>(*args)
 }

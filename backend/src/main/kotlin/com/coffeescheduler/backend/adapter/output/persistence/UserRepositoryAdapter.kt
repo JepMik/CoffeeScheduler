@@ -27,10 +27,16 @@ class UserRepositoryAdapter(
         jpaRepository.deleteById(id)
     }
     
+    override fun findByEmail(email: String): User? {
+        return jpaRepository.findByEmail(email).map { it.toDomainModel() }.orElse(null)
+    }
+    
     // Mappers - Convert between JPA entity (String) and Domain model (DrinkType enum)
     private fun UserEntity.toDomainModel() = User(
         id = this.id,
         name = this.name,
+        email = this.email,
+        passwordHash = this.passwordHash,
         img = this.img,
         likes = this.likes.mapNotNull { DrinkType.fromString(it) }.toSet()
     )
@@ -38,6 +44,8 @@ class UserRepositoryAdapter(
     private fun User.toEntity() = UserEntity(
         id = this.id,
         name = this.name,
+        email = this.email,
+        passwordHash = this.passwordHash,
         img = this.img,
         likes = this.likes.map { it.name }.toSet()
     )

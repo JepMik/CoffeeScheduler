@@ -17,5 +17,11 @@ data class UserEntity(
     @ElementCollection
     @CollectionTable(name = "user_drinks", joinColumns = [JoinColumn(name = "user_id")])
     @Column(name = "drink_type")
-    val likes: Set<String> = emptySet()
+    val likes: Set<String> = emptySet(),
+
+    @Column(nullable = false, unique = true)
+    val email: String,
+
+    @Column(nullable = true)
+    val passwordHash: String? = null
 )

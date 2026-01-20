@@ -12,5 +12,7 @@ data class User(
     val id: Long? = null,
     val name: String,
     val img: String,
-    val likes: Set<DrinkType> = emptySet()
+    val likes: Set<DrinkType> = emptySet(),
+    val email: String,
+    val passwordHash: String? = null,
 )

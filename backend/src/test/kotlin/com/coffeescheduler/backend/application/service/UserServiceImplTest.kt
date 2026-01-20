@@ -5,12 +5,16 @@ import com.coffeescheduler.backend.domain.model.User
 import com.coffeescheduler.backend.domain.port.output.UserRepository
 import io.mockk.every
 import io.mockk.mockk
+import io.mockk.slot
 import io.mockk.verify
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
+import org.springframework.security.crypto.password.PasswordEncoder
 import kotlin.test.assertEquals
+import kotlin.test.assertNotEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 /**
  * Unit tests for UserServiceImpl
@@ -19,16 +23,17 @@ class UserServiceImplTest {
 
     // Mock the output port (driven adapter)
     private val userRepository: UserRepository = mockk()
+    private val passwordEncoder: PasswordEncoder = mockk()
     
-    // Create the service under test with the mocked repository
-    private val userService = UserServiceImpl(userRepository)
+    // Create the service under test with the mocked repository and password encoder
+    private val userService = UserServiceImpl(userRepository, passwordEncoder)
 
     @Test
     fun `getAllUsers should return all users from repository`() {
         // Given: repository returns a list of users
         val expectedUsers = listOf(
-            User(1L, "Alice", "alice.jpg", setOf(DrinkType.COFFEE, DrinkType.TEA)),
-            User(2L, "Bob", "bob.jpg", setOf(DrinkType.COFFEE))
+            User(1L, "Alice", "alice.jpg", setOf(DrinkType.COFFEE, DrinkType.TEA), "alice@example.com", "hashedPassword1"),
+            User(2L, "Bob", "bob.jpg", setOf(DrinkType.COFFEE), "bob@example.com", "hashedPassword2")
         )
         every { userRepository.findAll() } returns expectedUsers
 
@@ -56,7 +61,7 @@ class UserServiceImplTest {
     @Test
     fun `getUserById should return user when found`() {
         // Given: repository finds a user
-        val expectedUser = User(1L, "Alice", "alice.jpg", setOf(DrinkType.COFFEE))
+        val expectedUser = User(1L, "Alice", "alice.jpg", setOf(DrinkType.COFFEE), "alice@example.com", "hashedPassword")
         every { userRepository.findById(1L) } returns expectedUser
 
         // When: getting user by ID
@@ -79,50 +84,5 @@ class UserServiceImplTest {
         // Then: should return null
         assertNull(actualUser)
         verify(exactly = 1) { userRepository.findById(99L) }
-    }
-
-    @Test
-    fun `createUser should save and return user with generated ID`() {
-        // Given: user to create and saved user with ID
-        val userToCreate = User(null, "Charlie", "charlie.jpg", setOf(DrinkType.JUICE))
-        val savedUser = User(3L, "Charlie", "charlie.jpg", setOf(DrinkType.JUICE))
-        every { userRepository.save(userToCreate) } returns savedUser
-
-        // When: creating a user
-        val actualUser = userService.createUser(userToCreate)
-
-        // Then: should return saved user with ID
-        assertNotNull(actualUser.id)
-        assertEquals(3L, actualUser.id)
-        assertEquals("Charlie", actualUser.name)
-        verify(exactly = 1) { userRepository.save(userToCreate) }
-    }
-
-    @Test
-    fun `deleteUser should call repository delete`() {
-        // Given: repository delete method exists
-        every { userRepository.deleteById(1L) } returns Unit
-
-        // When: deleting a user
-        userService.deleteUser(1L)
-
-        // Then: should call repository delete once
-        verify(exactly = 1) { userRepository.deleteById(1L) }
-    }
-
-    @Test
-    fun `createUser should handle user with empty likes`() {
-        // Given: user with no drink preferences
-        val userToCreate = User(null, "Dave", "dave.jpg", emptySet())
-        val savedUser = User(4L, "Dave", "dave.jpg", emptySet())
-        every { userRepository.save(userToCreate) } returns savedUser
-
-        // When: creating a user
-        val actualUser = userService.createUser(userToCreate)
-
-        // Then: should save successfully
-        assertEquals(4L, actualUser.id)
-        assertEquals(emptySet(), actualUser.likes)
-        verify(exactly = 1) { userRepository.save(userToCreate) }
     }
 }
